@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · WingDodge</title>
+<style>
+  :root{--ink:#2b2620;--muted:#6b6257;--paper:#fbf7ef;--line:#e4dccc;--accent:#c4472f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+  .brand{font-weight:800;letter-spacing:.08em;font-size:20px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:14px}
+  nav a:hover{color:var(--accent)}
+  h1{font-size:26px;margin:8px 0 4px}
+  h2{font-size:18px;margin:28px 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
+  .lang{display:flex;gap:8px;margin:6px 0 18px}
+  .lang button{cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:5px 14px;border-radius:999px;font-size:13px}
+  .lang button.on{background:var(--ink);color:var(--paper)}
+  .meta{color:var(--muted);font-size:13px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  a{color:var(--accent)}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">WINGDODGE</div>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Use</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </header>
+
+  <div class="lang">
+    <button id="b-en" class="on" onclick="setLang('en')">English</button>
+    <button id="b-zh" onclick="setLang('zh')">繁體中文</button>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <section id="en">
+    <h1>Support</h1>
+    <p class="meta">WingDodge · version 1.0 · iOS 15 or later</p>
+
+    <div class="card">
+      <strong>Need help?</strong> Email <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a>. Please include your device model (e.g. iPhone 15), iOS version, and a short description of the issue. We usually reply within 7 working days.
+    </div>
+
+    <h2>Frequently asked questions</h2>
+
+    <h2>Where is my progress saved?</h2>
+    <p>On your device only. There is no account and no cloud save. Deleting the Game deletes your best wave, settings and statistics. Reinstalling starts fresh.</p>
+
+    <h2>A rewarded ad did not load or did not give a reward.</h2>
+    <p>Rewarded ads need an internet connection and are subject to ad availability from Google AdMob. If an ad cannot be loaded, no reward is granted and no penalty is applied — simply try again later. You can always keep playing without watching ads.</p>
+
+    <h2>Why does the Game ask to track me?</h2>
+    <p>This is Apple’s App Tracking Transparency prompt. Allowing it lets Google show more relevant ads. Declining is completely fine — the Game plays the same. You can change your answer in <em>Settings → Privacy &amp; Security → Tracking → WingDodge</em>.</p>
+
+    <h2>How do I appear on the leaderboard?</h2>
+    <p>Sign in to Game Center on your device (Settings → Game Center) and play. Scores are submitted automatically when you beat your best. If you are not signed in, leaderboards stay hidden and the Game works offline.</p>
+
+    <h2>How do I change the language?</h2>
+    <p>In the Game’s Settings screen, choose Auto / English / 简体中文 / 繁體中文. “Auto” follows your device language.</p>
+
+    <h2>My scores disappeared after switching devices.</h2>
+    <p>Scores are stored locally, not in iCloud, so they do not transfer between devices. Leaderboard scores already submitted to Game Center remain on Apple’s servers under your Game Center account.</p>
+
+    <h2>Report a bug or request a feature</h2>
+    <p>Email <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a> with the subject “WingDodge feedback”. Screenshots are welcome.</p>
+  </section>
+
+  <!-- ================= 繁體中文 ================= -->
+  <section id="zh" hidden>
+    <h1>技術支援</h1>
+    <p class="meta">WingDodge · 版本 1.0 · 需 iOS 15 或以上</p>
+
+    <div class="card">
+      <strong>需要協助？</strong>請寄信至 <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a>，並附上您的裝置型號（例如 iPhone 15）、iOS 版本與問題說明。我們通常會在 7 個工作天內回覆。
+    </div>
+
+    <h2>常見問題</h2>
+
+    <h2>遊戲進度存在哪裡？</h2>
+    <p>只存在您的裝置本機。本遊戲沒有帳號，也沒有雲端存檔。刪除本遊戲即會刪除您的最高波次、設定與統計資料，重新安裝後會從頭開始。</p>
+
+    <h2>激勵廣告載入失敗，或看完沒拿到獎勵。</h2>
+    <p>激勵廣告需要網路連線，且能否播放取決於 Google AdMob 的廣告供應。若廣告無法載入，不會發放獎勵，也不會扣除任何東西，稍後再試即可。您隨時可以不看廣告繼續遊玩。</p>
+
+    <h2>為什麼遊戲詢問是否允許追蹤？</h2>
+    <p>這是 Apple 的「App 追蹤透明度」提示。允許與否都不影響遊玩，允許只是讓 Google 顯示更相關的廣告。您可隨時在「設定 → 隱私權與安全性 → 追蹤 → WingDodge」變更。</p>
+
+    <h2>如何出現在排行榜上？</h2>
+    <p>請在裝置的「設定 → Game Center」登入，然後遊玩。當您刷新最佳成績時會自動提交分數。未登入時排行榜會隱藏，遊戲仍可離線進行。</p>
+
+    <h2>如何切換語言？</h2>
+    <p>在遊戲「設定」頁選擇「自動／English／简体中文／繁體中文」。「自動」會跟隨您的裝置語言。</p>
+
+    <h2>換裝置後分數不見了。</h2>
+    <p>分數儲存在本機，不在 iCloud，因此不會在裝置間同步。已提交到 Game Center 的排行榜分數仍會保留在 Apple 伺服器上（屬於您的 Game Center 帳號）。</p>
+
+    <h2>回報問題或提出建議</h2>
+    <p>請寄信至 <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a>，主旨寫「WingDodge 回饋」即可，附上截圖更佳。</p>
+  </section>
+
+  <footer>
+    © 2027 WingDodge · Operated by yzhizhen (楊志振) · <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a>
+  </footer>
+</div>
+<script>
+function setLang(l){
+  document.getElementById('en').hidden = l!=='en';
+  document.getElementById('zh').hidden = l!=='zh';
+  document.getElementById('b-en').className = l==='en'?'on':'';
+  document.getElementById('b-zh').className = l==='zh'?'on':'';
+  document.documentElement.lang = l==='zh'?'zh-Hant':'en';
+  try{history.replaceState(null,'', l==='zh'?'#zh':'#en');}catch(e){}
+}
+if(location.hash==='#zh'){setLang('zh');}
+</script>
+</body>
+</html>
