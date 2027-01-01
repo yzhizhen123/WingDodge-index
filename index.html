@@ -35,7 +35,8 @@
   /* ---------- header ---------- */
   header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:6px 0 14px;border-bottom:2.5px solid var(--ink)}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:19px}
-  .brand svg{display:block}
+  .brand .mark{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:2px 2px 0 rgba(43,38,32,.85);flex:0 0 38px}
+  .brand .mark img{width:46px;height:46px;display:block}
   nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;font-weight:700}
   nav a{color:var(--ink);text-decoration:none;opacity:.78}
   nav a:hover{opacity:1;color:var(--accent)}
@@ -55,8 +56,10 @@
   .chip{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;color:var(--ink)}
   .chip.soft{border-color:var(--line);color:var(--muted);font-weight:600}
 
-  .phonebox{position:relative;display:flex;justify-content:center}
+  .phonebox{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .phonebox svg.phone{width:min(300px,74vw);height:auto;display:block}
+  .caption{margin:12px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.45}
+  .caption b{color:var(--ink)}
   .tape{position:absolute;left:50%;top:6px;width:92px;height:22px;background:var(--tape);border:1px solid rgba(43,38,32,.35);transform:translateX(-56%) rotate(-4deg);border-radius:2px}
 
   /* ---------- stats band ---------- */
@@ -133,15 +136,7 @@
 
   <header>
     <div class="brand" aria-label="WingDodge">
-      <svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true">
-        <rect x="2" y="2" width="56" height="56" rx="14" fill="#fffaf0" stroke="#2b2620" stroke-width="3"/>
-        <circle cx="14" cy="16" r="3" fill="#d94032" stroke="#2b2620" stroke-width="1.4"/>
-        <circle cx="47" cy="20" r="3" fill="#d94032" stroke="#2b2620" stroke-width="1.4"/>
-        <circle cx="46" cy="45" r="3" fill="#d94032" stroke="#2b2620" stroke-width="1.4"/>
-        <path d="M30 10 L45 27 L36 26 L30 46 L24 26 L15 27 Z" fill="#e4c97a" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M30 10 L33.5 30 L30 44 L26.5 30 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="30" cy="25" r="3.2" fill="#cfe8f5" stroke="#2b2620" stroke-width="1.8"/>
-      </svg>
+      <span class="mark"><img src="./assets/plane-17.png" alt=""></span>
       <span>WINGDODGE</span>
     </div>
     <nav>
@@ -242,22 +237,12 @@
 
           <!-- jet trail puffs -->
           <g fill="#fffaf0" stroke="#2b2620" stroke-width="1.6" opacity=".75">
-            <circle cx="150" cy="404" r="7"/>
-            <circle cx="146" cy="420" r="5"/>
+            <circle cx="150" cy="381" r="7"/>
+            <circle cx="146" cy="396" r="5"/>
           </g>
 
-          <!-- plane -->
-          <g transform="translate(150 334)">
-            <rect x="-15" y="38" width="30" height="9" rx="3.5" fill="#e4c97a" stroke="#2b2620" stroke-width="2.2"/>
-            <rect x="-3.5" y="30" width="7" height="18" rx="2.5" fill="#e4c97a" stroke="#2b2620" stroke-width="2.2"/>
-            <path d="M-56 4 L-4 -9 L-4 15 L-46 21 Z" fill="#e4c97a" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M56 4 L4 -9 L4 15 L46 21 Z" fill="#e4c97a" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/>
-            <rect x="-11" y="-40" width="22" height="84" rx="11" fill="#fffaf0" stroke="#2b2620" stroke-width="2.4"/>
-            <rect x="-11" y="26" width="22" height="7" fill="#e85d3f"/>
-            <ellipse cx="0" cy="-18" rx="7" ry="10.5" fill="#cfe8f5" stroke="#2b2620" stroke-width="2.2"/>
-            <ellipse cx="0" cy="-46" rx="22" ry="4.6" fill="#2b2620" opacity=".9"/>
-            <circle cx="0" cy="-44" r="4.2" fill="#2b2620"/>
-          </g>
+          <!-- plane: the real in-game starter aircraft, 17 Sunny Prop -->
+          <image href="./assets/plane-17.png" x="64" y="247" width="174" height="174"/>
 
           <!-- bottom slots -->
           <g>
@@ -270,6 +255,7 @@
           </g>
         </g>
       </svg>
+      <p class="caption"><span data-zh='插圖為遊戲內實際使用的基礎款機型：'>Shown with the in-game starter aircraft:</span> <b>17 Sunny Prop</b> <span data-zh='（免費）'>(free)</span></p>
     </div>
   </div>
 
