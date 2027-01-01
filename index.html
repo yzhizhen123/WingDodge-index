@@ -3,262 +3,601 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WingDodge · Paper-plane bullet-hell arcade</title>
-<meta name="description" content="WingDodge is a one-finger paper-plane bullet-hell arcade game for iPhone and iPad. Free to play, offline-first, optional ads, no account.">
-<meta property="og:title" content="WingDodge">
-<meta property="og:description" content="Paper-plane bullet-hell arcade. One finger, endless waves, a daily challenge.">
+<title>WingDodge · Hand-drawn bullet-dodge arcade for iPhone &amp; iPad</title>
+<meta name="description" content="WingDodge is a hand-drawn bullet-dodge arcade game for iPhone and iPad. Drag with one finger, dodge waves of bouncing red bullets, use six power-ups, collect 36 aircraft and take on the Daily Challenge. Free to play, offline, no account.">
+<meta property="og:title" content="WingDodge · Bullet-dodge arcade">
+<meta property="og:description" content="One finger, waves of red bullets, six power-ups, 36 aircraft to collect. Coming soon to the App Store.">
 <style>
-  :root{--ink:#2b2620;--muted:#6b6257;--paper:#fbf7ef;--line:#e4dccc;--accent:#c4472f;--card:#fff}
+  :root{
+    --paper:#f6efe0; --paper2:#f2ead9; --card:#fffaf0; --hi:#fff3d6; --white:#fffdf7;
+    --line:#e8e0d0; --ink:#2b2620; --muted:#7b7163; --weak:#9a8f7f;
+    --accent:#e85d3f; --indigo:#2f6fed; --coin:#ffd166; --wing:#e4c97a;
+    --bullet:#d94032; --tape:rgba(255,224,130,.9);
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
-  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
-  header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:26px}
-  .brand{font-weight:800;letter-spacing:.08em;font-size:20px}
-  nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:14px}
-  nav a:hover{color:var(--accent)}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background-color:var(--paper);
+    background-image:radial-gradient(rgba(43,38,32,.13) 1.1px, transparent 1.2px);
+    background-size:18px 18px;
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI","PingFang TC","Noto Sans TC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:22px 20px 64px}
   a{color:var(--accent)}
-  .lang{display:flex;gap:8px;margin:4px 0 22px}
-  .lang button{cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:5px 14px;border-radius:999px;font-size:13px}
-  .lang button.on{background:var(--ink);color:var(--paper)}
+  h2{font-size:26px;line-height:1.25;margin:0 0 8px;letter-spacing:.01em}
+  h2 .mk{background:var(--hi);padding:1px 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  h3{font-size:18px;margin:0}
+  section{padding-top:52px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--accent);margin:0 0 10px;text-transform:uppercase}
+  .sub{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:62ch}
 
-  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:10px 0 8px}
-  @media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{display:none}}
-  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin:0 0 6px}
-  h1{font-size:52px;line-height:1.05;margin:0 0 12px;letter-spacing:.04em}
-  .lead{color:var(--muted);margin:0 0 18px;font-size:17px}
-  .badge{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;letter-spacing:.04em}
-  .note{color:var(--muted);font-size:13px;margin-top:10px}
-  .hero-art{display:flex;justify-content:center}
+  /* ---------- header ---------- */
+  header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:6px 0 14px;border-bottom:2.5px solid var(--ink)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:19px}
+  .brand svg{display:block}
+  nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;font-weight:700}
+  nav a{color:var(--ink);text-decoration:none;opacity:.78}
+  nav a:hover{opacity:1;color:var(--accent)}
+  .lang{display:flex;gap:6px;margin-left:4px}
+  .lang button{cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.4}
+  .lang button.on{background:var(--ink);color:var(--card)}
 
-  h2{font-size:22px;margin:44px 0 12px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.3}
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding-top:30px}
+  @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:22px}}
+  h1{font-size:64px;line-height:.98;margin:0 0 14px;letter-spacing:.02em;font-weight:800}
+  @media (max-width:520px){h1{font-size:46px}}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 20px;max-width:46ch}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--card);border:2.5px solid var(--ink);border-radius:999px;padding:8px 20px;font-size:14.5px;font-weight:800;letter-spacing:.02em;box-shadow:3px 3px 0 var(--ink)}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--coin);border:1.5px solid var(--ink);display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+  .chip{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .chip.soft{border-color:var(--line);color:var(--muted);font-weight:600}
+
+  .phonebox{position:relative;display:flex;justify-content:center}
+  .phonebox svg.phone{width:min(300px,74vw);height:auto;display:block}
+  .tape{position:absolute;left:50%;top:6px;width:92px;height:22px;background:var(--tape);border:1px solid rgba(43,38,32,.35);transform:translateX(-56%) rotate(-4deg);border-radius:2px}
+
+  /* ---------- stats band ---------- */
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:30px}
+  @media (max-width:860px){.stats{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:440px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--hi);border:2.5px solid var(--ink);border-radius:14px;padding:12px 10px 10px;text-align:center;box-shadow:3px 3px 0 rgba(43,38,32,.85)}
+  .stat b{display:block;font-size:28px;line-height:1.05;color:var(--accent);letter-spacing:-.01em}
+  .stat span{display:block;font-size:12.5px;font-weight:700;color:var(--ink);opacity:.85;margin-top:4px}
+
+  /* ---------- generic cards ---------- */
   .grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .card strong{display:block;font-size:17px;margin-bottom:4px}
-  .card span{color:var(--muted);font-size:14px}
-  .steps{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr;margin:0;padding:0;list-style:none;counter-reset:s}
-  @media (max-width:640px){.steps{grid-template-columns:1fr}}
-  .steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 16px;display:flex;gap:12px;align-items:flex-start}
-  .steps li::before{counter-increment:s;content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
-  .steps b{display:block}
-  .steps span{color:var(--muted);font-size:14px}
-  .strip{display:flex;flex-wrap:wrap;gap:8px 10px;margin:14px 0 0}
-  .pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
-  .legal{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-  @media (max-width:640px){.legal{grid-template-columns:1fr}}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  @media (max-width:760px){.grid,.grid.three{grid-template-columns:1fr}}
+  .card{background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:18px 20px;box-shadow:4px 4px 0 rgba(43,38,32,.14)}
+  .card p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .card h3{display:flex;align-items:center;gap:10px}
+
+  /* ---------- core loop ---------- */
+  .loop{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:lp}
+  .loop li{position:relative;background:var(--hi);border:2.5px solid var(--ink);border-radius:14px;padding:14px 12px 12px;text-align:center;box-shadow:3px 3px 0 rgba(43,38,32,.85)}
+  .loop li::before{counter-increment:lp;content:counter(lp);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--card);border:2px solid var(--ink);font-weight:800;font-size:13px}
+  .loop li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ink);opacity:.4;font-size:15px;z-index:1}
+  .loop b{display:block;font-size:14.5px;margin-top:6px;line-height:1.3}
+  .loop span{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px}
+  @media (max-width:860px){.loop{grid-template-columns:repeat(2,1fr)}.loop li::after{display:none}}
+  @media (max-width:440px){.loop{grid-template-columns:1fr}}
+
+  /* ---------- power-up cards ---------- */
+  .pu{display:flex;gap:14px;align-items:flex-start}
+  .pu svg{flex:0 0 48px;margin-top:2px}
+  .pu .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--weak);margin-top:2px}
+
+  /* ---------- modes ---------- */
+  .mode .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .mode .pill{background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .mode .big{font-size:22px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:2.5px solid var(--ink);background:var(--hi);font-size:15px;font-weight:800;flex:0 0 34px}
+
+  /* ---------- hangar ---------- */
+  .hangar .grid{gap:14px}
+  .hc b.n{display:block;font-size:34px;line-height:1;color:var(--accent)}
+  .hc h3{margin-top:6px}
+  .hc .k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--weak)}
+  .economy{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13.5px;color:var(--muted)}
+  .economy .pill{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px 13px;font-weight:700;color:var(--ink)}
+
+  /* ---------- fairness ---------- */
+  .fairbox{background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:22px 24px;box-shadow:4px 4px 0 rgba(43,38,32,.14)}
+  .fairbox .chips{margin-top:0;margin-bottom:14px}
+  .fairbox p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- spec table ---------- */
+  table.spec{width:100%;border-collapse:collapse;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;font-size:14.5px;box-shadow:4px 4px 0 rgba(43,38,32,.14)}
+  table.spec th,table.spec td{text-align:left;padding:11px 16px;border-bottom:1.5px solid var(--line);vertical-align:top}
+  table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+  table.spec th{width:30%;font-weight:800;color:var(--ink);white-space:nowrap}
+  table.spec td{color:var(--muted)}
+  @media (max-width:520px){table.spec{font-size:13.5px}table.spec th{white-space:normal;width:34%}}
+
+  /* ---------- legal & footer ---------- */
   .legal a.card{display:block;text-decoration:none;color:var(--ink)}
-  .legal a.card:hover{border-color:var(--accent)}
-  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .legal a.card:hover{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}
+  .legal a.card strong{display:block;font-size:17px;margin-bottom:2px}
+  .legal a.card span{color:var(--muted);font-size:14px}
+  footer{margin-top:56px;padding-top:16px;border-top:2.5px solid var(--ink);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer p{margin:0}
   [hidden]{display:none!important}
+  :focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <header>
-    <div class="brand">WINGDODGE</div>
+    <div class="brand" aria-label="WingDodge">
+      <svg width="34" height="34" viewBox="0 0 60 60" aria-hidden="true">
+        <rect x="2" y="2" width="56" height="56" rx="14" fill="#fffaf0" stroke="#2b2620" stroke-width="3"/>
+        <circle cx="14" cy="16" r="3" fill="#d94032" stroke="#2b2620" stroke-width="1.4"/>
+        <circle cx="47" cy="20" r="3" fill="#d94032" stroke="#2b2620" stroke-width="1.4"/>
+        <circle cx="46" cy="45" r="3" fill="#d94032" stroke="#2b2620" stroke-width="1.4"/>
+        <path d="M30 10 L45 27 L36 26 L30 46 L24 26 L15 27 Z" fill="#e4c97a" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M30 10 L33.5 30 L30 44 L26.5 30 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="30" cy="25" r="3.2" fill="#cfe8f5" stroke="#2b2620" stroke-width="1.8"/>
+      </svg>
+      <span>WINGDODGE</span>
+    </div>
     <nav>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./terms.html">Terms of Use</a>
-      <a href="./support.html">Support</a>
+      <a href="#play" data-zh='玩法'>How it plays</a>
+      <a href="#powerups" data-zh='道具'>Power-ups</a>
+      <a href="#modes" data-zh='模式'>Modes</a>
+      <a href="#hangar" data-zh='機庫'>Hangar</a>
+      <a href="#legal" data-zh='條款'>Legal</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button id="b-en" class="on" onclick="setLang('en')">EN</button>
+        <button id="b-zh" onclick="setLang('zh')">繁體中文</button>
+      </span>
     </nav>
   </header>
 
-  <div class="lang">
-    <button id="b-en" class="on" onclick="setLang('en')">English</button>
-    <button id="b-zh" onclick="setLang('zh')">繁體中文</button>
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div>
+      <p class="eyebrow" data-zh='手繪風彈幕躲避街機'>Hand-drawn bullet-dodge arcade</p>
+      <h1>WingDodge</h1>
+      <p class="lead" data-zh='駕著一架手繪螺旋槳小飛機，鑽過一波波會反彈的紅色子彈。單指操控、六種道具、整座機庫等你收藏——還有每日挑戰等你刷新。'>Steer a little propeller plane through waves of bouncing red bullets. One finger to fly, six power-ups to grab, a hangar full of planes to collect — and a daily challenge to beat.</p>
+      <span class="badge"><i></i><span data-zh='即將登上 App Store'>Coming soon to the App Store</span></span>
+      <ul class="chips">
+        <li class="chip">iPhone &amp; iPad</li>
+        <li class="chip" data-zh='iOS 15 以上'>iOS 15+</li>
+        <li class="chip" data-zh='免費遊玩'>Free to play</li>
+        <li class="chip" data-zh='離線可玩'>Plays offline</li>
+      </ul>
+    </div>
+
+    <div class="phonebox">
+      <div class="tape" aria-hidden="true"></div>
+      <svg class="phone" viewBox="0 0 300 620" role="img" aria-label="WingDodge gameplay: a propeller plane dodging red bullets, with the wave counter on top and three power-up slots below">
+        <defs>
+          <pattern id="pdots" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#2b2620" opacity=".14"/>
+          </pattern>
+          <clipPath id="pscreen"><rect x="18" y="22" width="264" height="570" rx="30"/></clipPath>
+          <g id="pu-shield">
+            <path d="M0 -11 L10 -7.5 V0 C10 6 5.5 9.5 0 12 C-5.5 9.5 -10 6 -10 0 V-7.5 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          <g id="pu-double">
+            <circle cx="-4" cy="1" r="8" fill="#ffd166" stroke="#2b2620" stroke-width="2"/>
+            <circle cx="5" cy="-2" r="8" fill="#ffd166" stroke="#2b2620" stroke-width="2"/>
+            <path d="M5 -6 V2 M1.5 -2 H8.5" stroke="#2b2620" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </g>
+          <g id="pu-boost">
+            <path d="M3 -13 L-8 2 H-1 L-3 13 L8 -2 H1 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+        </defs>
+
+        <rect x="14" y="16" width="276" height="596" rx="42" fill="#2b2620" opacity=".16"/>
+        <rect x="6" y="6" width="288" height="600" rx="42" fill="#fffaf0" stroke="#2b2620" stroke-width="4"/>
+        <rect x="18" y="22" width="264" height="570" rx="30" fill="#f6efe0" stroke="#2b2620" stroke-width="2.5"/>
+
+        <g clip-path="url(#pscreen)">
+          <rect x="18" y="22" width="264" height="570" fill="url(#pdots)"/>
+
+          <!-- HUD -->
+          <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-weight="800" fill="#2b2620">
+            <rect x="30" y="36" width="122" height="20" rx="7" fill="#fffaf0" stroke="#2b2620" stroke-width="2"/>
+            <text x="38" y="50" font-size="9.5">WAVE 3 · 12 LEFT</text>
+            <rect x="30" y="60" width="122" height="5" rx="2.5" fill="#e8e0d0"/>
+            <rect x="30" y="60" width="74" height="5" rx="2.5" fill="#e85d3f"/>
+            <circle cx="196" cy="46" r="8" fill="#ffd166" stroke="#2b2620" stroke-width="2"/>
+            <text x="208" y="50" font-size="10">1,280</text>
+            <rect x="244" y="36" width="26" height="20" rx="7" fill="#fff3d6" stroke="#2b2620" stroke-width="2"/>
+            <text x="250" y="50" font-size="9">2×</text>
+          </g>
+
+          <!-- bullets -->
+          <g fill="#d94032" stroke="#2b2620" stroke-width="2">
+            <circle cx="62" cy="118" r="6.5"/>
+            <circle cx="212" cy="146" r="6.5"/>
+            <circle cx="96" cy="204" r="6.5"/>
+            <circle cx="236" cy="226" r="6.5"/>
+            <circle cx="122" cy="268" r="6.5"/>
+            <circle cx="70" cy="318" r="6.5"/>
+            <circle cx="246" cy="342" r="6.5"/>
+            <circle cx="102" cy="404" r="6.5"/>
+            <circle cx="196" cy="420" r="6.5"/>
+          </g>
+          <!-- bullet trails -->
+          <g stroke="#d94032" stroke-width="2.4" stroke-linecap="round" opacity=".45">
+            <path d="M62 104 V96"/><path d="M212 132 V124"/><path d="M96 190 V182"/><path d="M236 212 V204"/>
+            <path d="M122 254 V246"/><path d="M70 304 V296"/><path d="M246 328 V320"/><path d="M102 390 V382"/>
+          </g>
+          <!-- missile warning -->
+          <path d="M282 292 H236" stroke="#2b2620" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
+          <path d="M224 292 l10 -6 v12 z" fill="#d94032" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/>
+          <text x="180" y="278" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="8.5" font-weight="800" fill="#7b7163">MISSILE</text>
+
+          <!-- graze tag -->
+          <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-weight="800">
+            <rect x="44" y="132" width="62" height="18" rx="9" fill="#fff3d6" stroke="#2b2620" stroke-width="1.6"/>
+            <text x="52" y="145" font-size="9" fill="#2b2620">GRAZE +2</text>
+          </g>
+
+          <!-- jet trail puffs -->
+          <g fill="#fffaf0" stroke="#2b2620" stroke-width="1.6" opacity=".75">
+            <circle cx="150" cy="404" r="7"/>
+            <circle cx="146" cy="420" r="5"/>
+          </g>
+
+          <!-- plane -->
+          <g transform="translate(150 334)">
+            <rect x="-15" y="38" width="30" height="9" rx="3.5" fill="#e4c97a" stroke="#2b2620" stroke-width="2.2"/>
+            <rect x="-3.5" y="30" width="7" height="18" rx="2.5" fill="#e4c97a" stroke="#2b2620" stroke-width="2.2"/>
+            <path d="M-56 4 L-4 -9 L-4 15 L-46 21 Z" fill="#e4c97a" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M56 4 L4 -9 L4 15 L46 21 Z" fill="#e4c97a" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="-11" y="-40" width="22" height="84" rx="11" fill="#fffaf0" stroke="#2b2620" stroke-width="2.4"/>
+            <rect x="-11" y="26" width="22" height="7" fill="#e85d3f"/>
+            <ellipse cx="0" cy="-18" rx="7" ry="10.5" fill="#cfe8f5" stroke="#2b2620" stroke-width="2.2"/>
+            <ellipse cx="0" cy="-46" rx="22" ry="4.6" fill="#2b2620" opacity=".9"/>
+            <circle cx="0" cy="-44" r="4.2" fill="#2b2620"/>
+          </g>
+
+          <!-- bottom slots -->
+          <g>
+            <rect x="99" y="534" width="32" height="32" rx="9" fill="#fffaf0" stroke="#2b2620" stroke-width="2.4"/>
+            <g transform="translate(115 550) scale(.72)"><use href="#pu-shield"/></g>
+            <rect x="134" y="534" width="32" height="32" rx="9" fill="#fffaf0" stroke="#2b2620" stroke-width="2.4"/>
+            <g transform="translate(150 552) scale(.62)"><use href="#pu-double"/></g>
+            <rect x="169" y="534" width="32" height="32" rx="9" fill="#fffaf0" stroke="#2b2620" stroke-width="2.4"/>
+            <g transform="translate(185 550) scale(.72)"><use href="#pu-boost"/></g>
+          </g>
+        </g>
+      </svg>
+    </div>
   </div>
 
-  <!-- ============================ EN ============================ -->
-  <section id="en">
-    <div class="hero">
-      <div>
-        <p class="eyebrow">PAPER-PLANE BULLET-HELL ARCADE</p>
-        <h1>WINGDODGE</h1>
-        <p class="lead">Slip a folded paper plane through walls of ink. One finger to steer, endless waves to survive, a daily challenge to beat.</p>
-        <span class="badge">Coming soon to the App Store</span>
-        <p class="note">iPhone &amp; iPad · Free to play · Optional rewarded ads only · No account needed</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg width="230" height="220" viewBox="0 0 230 220" fill="none">
-          <g stroke="#e4dccc" stroke-width="1">
-            <path d="M0 40h230M0 80h230M0 120h230M0 160h230"/>
-          </g>
-          <g fill="#c4472f">
-            <circle cx="40" cy="62" r="5"/><circle cx="66" cy="104" r="5"/><circle cx="196" cy="70" r="5"/>
-            <circle cx="168" cy="150" r="5"/><circle cx="206" cy="118" r="5"/><circle cx="52" cy="152" r="5"/>
-          </g>
-          <g fill="#2b2620">
-            <circle cx="108" cy="46" r="6"/><circle cx="88" cy="132" r="6"/><circle cx="142" cy="112" r="6"/>
-            <circle cx="120" cy="176" r="6"/><circle cx="180" cy="36" r="6"/>
-          </g>
-          <path d="M62 190 L100 96 L148 152 Z" fill="#2b2620"/>
-          <path d="M100 96 L118 127 L148 152 Z" fill="#c4472f" opacity=".85"/>
-          <path d="M62 190 L100 96 L92 150 Z" fill="#fff" stroke="#2b2620" stroke-width="2"/>
-          <path d="M100 96 L148 152" stroke="#2b2620" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
+  <!-- ================= STATS ================= -->
+  <div class="stats">
+    <div class="stat"><b>6</b><span data-zh='種道具'>Power-ups</span></div>
+    <div class="stat"><b>36</b><span data-zh='架機型'>Aircraft</span></div>
+    <div class="stat"><b>23</b><span data-zh='款噴射尾跡'>Jet trails</span></div>
+    <div class="stat"><b>20</b><span data-zh='款子彈外觀'>Bullet skins</span></div>
+    <div class="stat"><b>22</b><span data-zh='個場景主題'>Scenery themes</span></div>
+    <div class="stat"><b>2</b><span data-zh='種遊戲模式'>Game modes</span></div>
+  </div>
 
-    <h2>What it is</h2>
-    <div class="grid">
-      <div class="card">
-        <strong>One finger, total control</strong>
-        <span>Drag anywhere on the screen and the plane follows. No buttons to mash, no tutorial to sit through.</span>
-      </div>
-      <div class="card">
-        <strong>Graze and rack it up</strong>
-        <span>Skim past bullets just close enough to score. The tighter the squeeze, the bigger the number.</span>
-      </div>
-      <div class="card">
-        <strong>A new Daily Challenge</strong>
-        <span>Everyone gets the same pattern each day. One run, then see where you land on the Game Center leaderboard.</span>
-      </div>
-      <div class="card">
-        <strong>Plays offline</strong>
-        <span>No account, no sign-up, no server. Progress is saved on your device and stays there.</span>
-      </div>
-    </div>
+  <!-- ================= HOW IT PLAYS ================= -->
+  <section id="play">
+    <p class="eyebrow" data-zh='玩法'>How it plays</p>
+    <h2><span class="mk" data-zh='不發一彈，只靠閃躲'>You never fire a shot</span></h2>
+    <p class="sub" data-zh='WingDodge 是一款直式單畫面的彈幕躲避遊戲：你不發射任何子彈，只負責操縱飛機閃躲。目標只有一個——比上一局飛得更久。紅色子彈一波一波迎面而來，每波間隔約 10 秒、越往後越密；撐過波次、貼身擦彈、把速度拉高，分數與金幣就越高。'>WingDodge is a vertical, single-screen bullet-dodge game. You never fire a shot — you only steer. The goal is simple: last longer than your last run. Red bullets arrive in waves about every 10 seconds and get denser as you go; clearing waves, grazing bullets and flying at higher speed all push your score and coins up.</p>
 
-    <h2>How to play</h2>
-    <ol class="steps">
-      <li><div><b>Drag to fly</b><span>Steer the paper plane with one finger anywhere on the screen.</span></div></li>
-      <li><div><b>Stay clean</b><span>Waves get denser the longer you last. Graze is fine — contact is over.</span></div></li>
-      <li><div><b>Climb the board</b><span>Beat your best wave, then check where you stand among friends.</span></div></li>
+    <ol class="loop" aria-label="Core loop">
+      <li>
+        <b data-zh='拖著飛'>Drag to fly</b>
+        <span data-zh='單指在畫面任意處拖曳，飛機跟著指尖走'>One finger anywhere steers the plane</span>
+      </li>
+      <li>
+        <b data-zh='躲彈幕'>Dodge the waves</b>
+        <span data-zh='子彈會反彈、越往後越密，撞一次就結束'>Bouncing bullets, denser each wave; one touch ends it</span>
+      </li>
+      <li>
+        <b data-zh='撿道具'>Grab power-ups</b>
+        <span data-zh='空投落進底部三個欄位，想用就點'>Drops land in three slots; tap to use</span>
+      </li>
+      <li>
+        <b data-zh='賺金幣'>Bank your coins</b>
+        <span data-zh='過波、擦彈、破紀錄通通有賞'>Waves, grazes and new bests pay out</span>
+      </li>
+      <li>
+        <b data-zh='換新機'>Build the hangar</b>
+        <span data-zh='金幣解鎖 36 架機型與各種外觀'>Coins unlock 36 aircraft and new looks</span>
+      </li>
     </ol>
 
-    <h2>Fair by design</h2>
-    <div class="strip">
-      <span class="pill">Free to play</span>
-      <span class="pill">Rewarded ads only when you ask</span>
-      <span class="pill">No account</span>
-      <span class="pill">No data sold</span>
-      <span class="pill">No pay-to-win</span>
-    </div>
-
-    <h2>Legal &amp; support</h2>
-    <div class="legal">
-      <a class="card" href="./privacy.html">
-        <strong>Privacy Policy</strong>
-        <span>What the game processes, why, and your choices.</span>
-      </a>
-      <a class="card" href="./terms.html">
-        <strong>Terms of Use</strong>
-        <span>Licence, ads, Game Center and liability.</span>
-      </a>
-      <a class="card" href="./support.html">
-        <strong>Support &amp; FAQ</strong>
-        <span>Saves, ads, tracking prompt, leaderboards, languages.</span>
-      </a>
-      <a class="card" href="mailto:a26225737@gmail.com">
-        <strong>Email us</strong>
-        <span>a26225737@gmail.com · replies within 7 business days</span>
-      </a>
+    <div class="grid" style="margin-top:22px">
+      <div class="card">
+        <h3><span class="num">1</span><span data-zh='單指隨處拖動'>Drag anywhere</span></h3>
+        <p data-zh='手指放在畫面任何位置拖動，飛機就跟著走——以相對位移跟隨，不會突然跳到指尖，也不會擋住機身。'>Put a finger anywhere and the plane follows your drag. It moves relative to your touch, so your hand never covers the plane and it never jumps to your fingertip.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span><span data-zh='每 10 秒一波彈幕'>A new wave every 10 seconds</span></h3>
+        <p data-zh='每一波都是新的紅色彈幕，子彈碰到邊界會反彈、最多反射三次才消失——而下一波總比上一波更密。'>Every wave fires a fresh pattern of red bullets. They bounce off the walls up to three times before they fizzle — and the next wave is always denser than the one before.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span><span data-zh='擦彈拿金幣'>Graze for extra coins</span></h3>
+        <p data-zh='貼著子彈擦身而過就能拿到擦彈金幣，閃得越極限，收穫越多。'>Skim past a bullet without touching it and collect a graze bonus. The tighter the gap you squeeze through, the more coins you pull in.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">4</span><span data-zh='第 4 波起出現導彈'>Missiles from wave 4</span></h3>
+        <p data-zh='第 4 波起會加入高速導彈：先亮起虛線預警，再朝鎖定的方向直線衝刺、不會反彈。看懂預警、及時讓開。'>Fast missiles join the fight from wave 4: a dashed-line warning flashes first, then it dashes straight at where you were — and it never bounces. Read the warning and step aside.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">5</span><span data-zh='速度拉到 3 倍'>Crank the speed to 3×</span></h3>
+        <p data-zh='頂欄的速度鈕可把彈幕速度從 1× 調到 3×。子彈越快，金幣與得分倍率越高——前提是你撐得住。'>A speed chip in the top bar cycles bullet speed from 1× up to 3×. Faster bullets carry bigger coin and score multipliers — if you can handle them.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">6</span><span data-zh='撞一次就結束'>One hit ends the run</span></h3>
+        <p data-zh='碰到子彈就結束這一局。可以看一次獎勵廣告原地復活（每局一次），或者直接重開下一局。'>Touch a bullet and the run is over. Watch a rewarded video to revive once per run, or jump straight back in and chase a better wave.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============================ 繁體中文 ============================ -->
-  <section id="zh" hidden>
-    <div class="hero">
-      <div>
-        <p class="eyebrow">紙飛機彈幕街機</p>
-        <h1>WINGDODGE</h1>
-        <p class="lead">讓一架摺好的紙飛機，鑽過一層又一層墨色彈幕。單指操作就能飛，無盡波次等你撐住，每日挑戰等你刷新。</p>
-        <span class="badge">即將登上 App Store</span>
-        <p class="note">iPhone 與 iPad · 免費遊玩 · 只在你想看時才出現的獎勵式廣告 · 無需註冊帳號</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg width="230" height="220" viewBox="0 0 230 220" fill="none">
-          <g stroke="#e4dccc" stroke-width="1">
-            <path d="M0 40h230M0 80h230M0 120h230M0 160h230"/>
-          </g>
-          <g fill="#c4472f">
-            <circle cx="40" cy="62" r="5"/><circle cx="66" cy="104" r="5"/><circle cx="196" cy="70" r="5"/>
-            <circle cx="168" cy="150" r="5"/><circle cx="206" cy="118" r="5"/><circle cx="52" cy="152" r="5"/>
-          </g>
-          <g fill="#2b2620">
-            <circle cx="108" cy="46" r="6"/><circle cx="88" cy="132" r="6"/><circle cx="142" cy="112" r="6"/>
-            <circle cx="120" cy="176" r="6"/><circle cx="180" cy="36" r="6"/>
-          </g>
-          <path d="M62 190 L100 96 L148 152 Z" fill="#2b2620"/>
-          <path d="M100 96 L118 127 L148 152 Z" fill="#c4472f" opacity=".85"/>
-          <path d="M62 190 L100 96 L92 150 Z" fill="#fff" stroke="#2b2620" stroke-width="2"/>
-          <path d="M100 96 L148 152" stroke="#2b2620" stroke-width="2" stroke-linecap="round"/>
+  <!-- ================= POWER-UPS ================= -->
+  <section id="powerups">
+    <p class="eyebrow" data-zh='道具'>Power-ups</p>
+    <h2><span class="mk" data-zh='六種道具，三個口袋'>Six power-ups, three pockets</span></h2>
+    <p class="sub" data-zh='清完一波彈幕後，畫面可能空投道具。撿起來會放進底部的三個快捷欄位，想用的時候點一下就用。也可以在補給站事先買好開局攜帶的道具；每種道具各自有冷卻時間，抓準時機按一下，就能把劣勢局扳回來。'>Clear a wave and a care package may drop. Pick it up and it lands in one of the three quick slots at the bottom of the screen — tap to use it whenever you like. You can also buy starting power-ups at the Supply Station. Each one runs on its own cooldown, so a well-timed tap can turn a run around.</p>
+
+    <div class="grid three" style="margin-top:22px">
+      <div class="card pu">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#8fd3ff" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M24 13 L34 16.5 V24 C34 30 29 33.8 24 36 C19 33.8 14 30 14 24 V16.5 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.3" stroke-linejoin="round"/>
         </svg>
+        <div>
+          <h3 data-zh='能量護盾'>Shield</h3>
+          <div class="tag" data-zh='道具 · 普通'>Power-up · Common</div>
+          <p data-zh='擋下下一次碰撞，並清掉那顆撞上來的子彈。'>Blocks the next hit and clears the bullet that touched you.</p>
+        </div>
+      </div>
+
+      <div class="card pu">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#ff9f43" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M24 9 L28.5 19.5 L39 24 L28.5 28.5 L24 39 L19.5 28.5 L9 24 L19.5 19.5 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.3" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h3 data-zh='清屏衝擊'>Clear</h3>
+          <div class="tag" data-zh='道具 · 普通'>Power-up · Common</div>
+          <p data-zh='一口氣清空全場子彈，一掃而空。'>Wipes every bullet on screen in one sweep.</p>
+        </div>
+      </div>
+
+      <div class="card pu">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#ffd166" stroke="#2b2620" stroke-width="2.5"/>
+          <circle cx="20" cy="27" r="8" fill="#fffaf0" stroke="#2b2620" stroke-width="2.2"/>
+          <circle cx="29" cy="21" r="8" fill="#fffaf0" stroke="#2b2620" stroke-width="2.2"/>
+        </svg>
+        <div>
+          <h3 data-zh='雙倍金幣'>Double Coins</h3>
+          <div class="tag" data-zh='道具 · 普通'>Power-up · Common</div>
+          <p data-zh='10 秒內，波次金幣加倍。'>Doubles the coins you earn from waves for 10 seconds.</p>
+        </div>
+      </div>
+
+      <div class="card pu">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#63e6be" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M24 15 L27 21 H21 Z M24 33 L27 27 H21 Z M15 24 L21 21 V27 Z M33 24 L27 21 V27 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="1.9" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="2.4" fill="#2b2620"/>
+        </svg>
+        <div>
+          <h3 data-zh='迷你機身'>Mini</h3>
+          <div class="tag" data-zh='道具 · 稀有'>Power-up · Rare</div>
+          <p data-zh='縮小機身判定範圍，鑽得過更窄的彈幕縫隙。'>Shrinks your hitbox so you can thread the narrowest gaps.</p>
+        </div>
+      </div>
+
+      <div class="card pu">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#b197fc" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M16 12 H32 L26.5 24 L32 36 H16 L21.5 24 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.3" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h3 data-zh='時滯力場'>Slow</h3>
+          <div class="tag" data-zh='道具 · 稀有'>Power-up · Rare</div>
+          <p data-zh='5 秒內全場子彈減速一半，新生成的一樣。'>Halves the speed of every bullet, including new ones, for 5 seconds.</p>
+        </div>
+      </div>
+
+      <div class="card pu">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#ff6b81" stroke="#2b2620" stroke-width="2.5"/>
+          <path d="M26 9 L14 26 H22 L20 39 L33 21 H25 Z" fill="#fffaf0" stroke="#2b2620" stroke-width="2.3" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h3 data-zh='應急充能'>Emergency Boost</h3>
+          <div class="tag" data-zh='道具 · 史詩'>Power-up · Epic</div>
+          <p data-zh='被子彈撞上的一刻自動觸發：立刻復活並短暫無敵，救你一命。'>Fires by itself the moment a bullet hits you: instant revive and a moment of invincibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODES ================= -->
+  <section id="modes">
+    <p class="eyebrow" data-zh='模式'>Modes</p>
+    <h2><span class="mk" data-zh='兩種玩法，一局一局來'>Two ways to fly</span></h2>
+
+    <div class="grid" style="margin-top:22px">
+      <div class="card mode">
+        <div class="big"><span class="num">∞</span><h3 data-zh='無盡模式'>Endless</h3></div>
+        <p data-zh='主玩法。隨機無限波次、可調速度，還有一個自己的最佳波數等著打破。每局賺到的金幣都會留下來。'>The main event. Random waves that never end, a speed dial from 1× to 3×, and a personal best wave to chase. Every coin you earn stays in your wallet.</p>
+        <div class="pills">
+          <span class="pill" data-zh='隨機波次'>Random waves</span>
+          <span class="pill" data-zh='最佳波數存本機'>Best wave saved on device</span>
+          <span class="pill" data-zh='1×–3× 速度'>1×–3× speed dial</span>
+        </div>
+      </div>
+      <div class="card mode">
+        <div class="big"><span class="num">1</span><h3 data-zh='每日挑戰'>Daily Challenge</h3></div>
+        <p data-zh='每天一關，所有人都面對同一套手工編排的彈幕，午夜零點更新。失敗可以一直重試；今天通關後就鎖到明天。'>One hand-built course for everyone, refreshed at midnight. Fail as many times as you like — clear it once and it locks until tomorrow.</p>
+        <div class="pills">
+          <span class="pill" data-zh='全服同題'>Same for everyone</span>
+          <span class="pill" data-zh='每日更新'>New every day</span>
+          <span class="pill" data-zh='通關即鎖定至隔日'>Clear once, locked till tomorrow</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HANGAR ================= -->
+  <section id="hangar" class="hangar">
+    <p class="eyebrow" data-zh='機庫'>Hangar</p>
+    <h2><span class="mk" data-zh='收集整座機庫'>Collect the hangar</span></h2>
+    <p class="sub" data-zh='金幣是 WingDodge 唯一的貨幣。沒有內購、沒有抽卡、沒有數值加成——機庫裡所有東西都只是外觀，用玩遊戲賺來的金幣就能解鎖。'>Coins are the only currency in WingDodge. Nothing here sits behind a paywall, a loot box or a stat boost — every item is cosmetic and unlocks with coins you earn by flying.</p>
+
+    <div class="grid" style="margin-top:22px">
+      <div class="card hc">
+        <b class="n">36</b>
+        <span class="k" data-zh='機型 · 六大族'>Aircraft · 6 families</span>
+        <h3 data-zh='手繪機型庫'>Hand-drawn aircraft</h3>
+        <p data-zh='六大族：單發螺旋槳、復古雙翼、多發螺旋槳、噴射機、客機、直升機。基礎款免費，其餘用金幣解鎖；換機型只換造型，判定範圍完全一樣。'>Six families: single-prop, biplane, multi-prop, jet, airliner and helicopter. The classic single-prop is free; the rest unlock with coins. Different plane, same hitbox — always cosmetic only.</p>
+      </div>
+      <div class="card hc">
+        <b class="n">23</b>
+        <span class="k" data-zh='噴射尾跡'>Jet trails</span>
+        <h3 data-zh='噴射尾跡'>Jet trails</h3>
+        <p data-zh='23 款噴射尾跡，從軟綿綿的氣團、泡泡到星火、火焰、彩紙，一路噴在機尾後面。'>23 exhaust trails, from soft puffs and bubbles to sparks, flames and confetti — all painted behind your plane as you weave.</p>
+      </div>
+      <div class="card hc">
+        <b class="n">20</b>
+        <span class="k" data-zh='子彈外觀'>Bullet skins</span>
+        <h3 data-zh='子彈外觀'>Bullet skins</h3>
+        <p data-zh='20 款子彈外觀，各有自己的尾跡、環繞與爆散特效。純視覺變化——子彈多大、判定多寬，永遠不變。'>20 bullet looks, each with its own trail, aura and burst. Purely visual — how big a bullet is and how close is too close never changes.</p>
+      </div>
+      <div class="card hc">
+        <b class="n">22</b>
+        <span class="k" data-zh='場景主題'>Scenery themes</span>
+        <h3 data-zh='場景主題'>Scenery themes</h3>
+        <p data-zh='22 個紙面場景：從安靜的白紙，到冰雪、星空、雷雨、煙火。背景只輕輕呼吸，永遠待在彈幕後面，不搶判讀。'>22 paper backdrops: from quiet white paper to winter, starlight, thunderstorms and fireworks. The scenery only breathes gently, always behind the bullets so you can read the screen.</p>
       </div>
     </div>
 
-    <h2>這是一款什麼樣的遊戲</h2>
-    <div class="grid">
-      <div class="card">
-        <strong>單指操作，直覺上手</strong>
-        <span>在畫面任一處拖曳，紙飛機就跟著你的指尖走。沒有連點、沒有冗長教學。</span>
-      </div>
-      <div class="card">
-        <strong>貼彈擦身而過</strong>
-        <span>離子彈越近擦過，分數越高。敢不敢鑽進那條縫，就看你的膽量。</span>
-      </div>
-      <div class="card">
-        <strong>每日挑戰</strong>
-        <span>每天所有玩家面對同一組彈幕，一局定勝負，再上 Game Center 排行榜比高低。</span>
-      </div>
-      <div class="card">
-        <strong>離線也能玩</strong>
-        <span>不需要帳號、不用註冊、沒有伺服器。進度存在你的裝置裡，不會上傳。</span>
-      </div>
+    <div class="economy">
+      <span data-zh='金幣怎麼來：'>How coins add up:</span>
+      <span class="pill" data-zh='清一波 +5'>Clear a wave +5</span>
+      <span class="pill" data-zh='每 5 波 +20'>Every 5th wave +20</span>
+      <span class="pill" data-zh='破自己紀錄 +50'>New best wave +50</span>
+      <span class="pill" data-zh='擦彈加成'>Graze bonus</span>
     </div>
+  </section>
 
-    <h2>怎麼玩</h2>
-    <ol class="steps">
-      <li><div><b>拖曳飛行</b><span>用手指在螢幕任意位置拖曳，操控紙飛機前進。</span></div></li>
-      <li><div><b>別被碰到</b><span>撐得越久，彈幕越密。擦到邊沒關係，撞上就結束。</span></div></li>
-      <li><div><b>登上排行榜</b><span>先刷新自己的最佳波次，再看不看能不能追上朋友。</span></div></li>
-    </ol>
+  <!-- ================= FAIRNESS ================= -->
+  <section id="fair">
+    <p class="eyebrow" data-zh='設計上的堅持'>Fair by design</p>
+    <h2><span class="mk" data-zh='免費遊玩，公平飛行'>Free to play, fair to fly</span></h2>
 
-    <h2>設計上的堅持</h2>
-    <div class="strip">
-      <span class="pill">免費遊玩</span>
-      <span class="pill">獎勵式廣告由你決定要不要看</span>
-      <span class="pill">無需帳號</span>
-      <span class="pill">不販售個人資料</span>
-      <span class="pill">沒有課金碾壓</span>
+    <div class="fairbox" style="margin-top:18px">
+      <ul class="chips">
+        <li class="chip" data-zh='免費遊玩'>Free to play</li>
+        <li class="chip" data-zh='無內購'>No in-app purchases</li>
+        <li class="chip" data-zh='無抽卡開箱'>No loot boxes</li>
+        <li class="chip" data-zh='無需帳號'>No account</li>
+        <li class="chip" data-zh='無數值販售'>No stats for sale</li>
+        <li class="chip" data-zh='離線可玩'>Plays offline</li>
+      </ul>
+      <p data-zh='不用註冊、沒有伺服器、沒有課金碾壓，存檔只留在你的裝置裡。廣告來自 Google AdMob，只限兩種：你自己點擊才播放的獎勵影片（復活、金幣加倍），以及偶爾出現在結算畫面的插屏——絕不打斷對局、沒有橫幅、沒有開屏。前兩局不彈插屏，短局不彈，兩次之間至少間隔兩分鐘，每日有上限。'>No sign-up, no servers, no pay-to-win — your save stays on your device. Ads come from Google AdMob and are limited to two things: optional rewarded videos you tap yourself (revive, double coins), and an occasional interstitial on the result screen after a run — never during play, never a banner, never a splash screen. The first two runs are ad-free, short runs never trigger an interstitial, there is a two-minute gap and a daily cap.</p>
     </div>
+  </section>
 
-    <h2>條款與支援</h2>
-    <div class="legal">
-      <a class="card" href="./privacy.html#zh">
-        <strong>隱私權政策</strong>
-        <span>遊戲會處理哪些資料、為什麼，以及你的選擇。</span>
+  <!-- ================= DETAILS ================= -->
+  <section id="details">
+    <p class="eyebrow" data-zh='遊戲資訊'>At a glance</p>
+    <h2><span class="mk" data-zh='一眼看清產品資訊'>The fine print, up front</span></h2>
+
+    <table class="spec" style="margin-top:18px">
+      <tbody>
+        <tr>
+          <th data-zh='平台'>Platform</th>
+          <td data-zh='iPhone 與 iPad · 直式畫面 · iOS 15 或更新版本'>iPhone &amp; iPad · portrait · iOS 15 or later</td>
+        </tr>
+        <tr>
+          <th data-zh='價格'>Price</th>
+          <td data-zh='免費遊玩 · 廣告支援 · 無內購'>Free to play · ad-supported · no in-app purchases</td>
+        </tr>
+        <tr>
+          <th data-zh='操作'>Controls</th>
+          <td data-zh='單指隨處拖曳 · 底部三個道具欄位點擊使用'>One-finger drag anywhere · tap the three power-up slots</td>
+        </tr>
+        <tr>
+          <th data-zh='模式'>Modes</th>
+          <td data-zh='無盡模式 · 每日挑戰'>Endless · Daily Challenge</td>
+        </tr>
+        <tr>
+          <th data-zh='語言'>Languages</th>
+          <td data-zh='English · 简体中文（App 內可切換）'>English · 简体中文 (switchable in game)</td>
+        </tr>
+        <tr>
+          <th data-zh='離線'>Offline</th>
+          <td data-zh='可以 · 進度只存在你的裝置裡'>Yes — progress stays on your device</td>
+        </tr>
+        <tr>
+          <th data-zh='廣告'>Ads</th>
+          <td data-zh='Google AdMob · 獎勵影片 + 結算畫面插屏'>Google AdMob · rewarded videos + result-screen interstitial</td>
+        </tr>
+        <tr>
+          <th data-zh='收藏'>Collectibles</th>
+          <td data-zh='36 架機型 · 23 款噴射尾跡 · 20 款子彈外觀 · 22 個場景主題 · 6 種道具'>36 aircraft · 23 jet trails · 20 bullet skins · 22 scenery themes · 6 power-ups</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= LEGAL ================= -->
+  <section id="legal">
+    <p class="eyebrow" data-zh='條款與支援'>Legal &amp; support</p>
+    <h2><span class="mk" data-zh='條款與支援'>Legal &amp; support</span></h2>
+
+    <div class="grid legal" style="margin-top:18px">
+      <a class="card" href="./privacy.html">
+        <strong data-zh='隱私權政策'>Privacy Policy</strong>
+        <span data-zh='遊戲會處理哪些資料、為什麼，以及你的選擇。'>What the game processes, why, and the choices you have.</span>
       </a>
-      <a class="card" href="./terms.html#zh">
-        <strong>使用條款</strong>
-        <span>授權範圍、廣告、Game Center 與責任限制。</span>
+      <a class="card" href="./terms.html">
+        <strong data-zh='使用條款'>Terms of Use</strong>
+        <span data-zh='授權範圍、廣告、Game Center 與責任限制。'>Licence, ads, Game Center and liability.</span>
       </a>
-      <a class="card" href="./support.html#zh">
-        <strong>技術支援與常見問題</strong>
-        <span>存檔、廣告、追蹤提示、排行榜、語言切換。</span>
+      <a class="card" href="./support.html">
+        <strong data-zh='技術支援與常見問題'>Support &amp; FAQ</strong>
+        <span data-zh='存檔、廣告、追蹤提示、排行榜、語言切換。'>Saves, ads, tracking prompt, leaderboards, languages.</span>
       </a>
       <a class="card" href="mailto:a26225737@gmail.com">
-        <strong>寫信給我們</strong>
-        <span>a26225737@gmail.com · 7 個工作天內回覆</span>
+        <strong data-zh='寫信給我們'>Email us</strong>
+        <span data-zh='a26225737@gmail.com · 7 個工作天內回覆'>a26225737@gmail.com · replies within 7 business days</span>
       </a>
     </div>
   </section>
 
   <footer>
-    © 2027 WingDodge · Operated by yzhizhen (楊志振) · <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a><br>
-    No accounts, no servers. Ads by Google AdMob · Leaderboards by Apple Game Center.
+    <p>© 2027 WingDodge · <span data-zh='運營者：楊志振（yzhizhen）'>Operated by yzhizhen (楊志振)</span> · <a href="mailto:a26225737@gmail.com">a26225737@gmail.com</a></p>
+    <p data-zh='無需帳號、沒有伺服器 · 廣告由 Google AdMob 提供 · iPhone 與 iPad'>No accounts, no servers · Ads by Google AdMob · iPhone &amp; iPad</p>
   </footer>
 </div>
+
 <script>
-function setLang(l){
-  document.getElementById('en').hidden = l!=='en';
-  document.getElementById('zh').hidden = l!=='zh';
-  document.getElementById('b-en').className = l==='en'?'on':'';
-  document.getElementById('b-zh').className = l==='zh'?'on':'';
-  document.documentElement.lang = l==='zh'?'zh-Hant':'en';
-  try{history.replaceState(null,'', l==='zh'?'#zh':'#en');}catch(e){}
-}
-if(location.hash==='#zh'){setLang('zh');}
+(function(){
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-zh]'));
+  nodes.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
+  window.setLang = function(l){
+    var zh = l === 'zh';
+    nodes.forEach(function(el){ el.innerHTML = el.getAttribute(zh ? 'data-zh' : 'data-en'); });
+    document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+    document.getElementById('b-en').className = zh ? '' : 'on';
+    document.getElementById('b-zh').className = zh ? 'on' : '';
+    try{ history.replaceState(null, '', zh ? '#zh' : location.pathname + location.search); }catch(e){}
+  };
+  if(location.hash === '#zh'){ setLang('zh'); }
+})();
 </script>
 </body>
 </html>
