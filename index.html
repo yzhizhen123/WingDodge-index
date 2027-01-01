@@ -7,6 +7,8 @@
 <meta name="description" content="WingDodge is a hand-drawn bullet-dodge arcade game for iPhone and iPad. Drag with one finger, dodge waves of bouncing red bullets, use six power-ups, collect 36 aircraft and take on the Daily Challenge. Free to play, offline, no account.">
 <meta property="og:title" content="WingDodge · Bullet-dodge arcade">
 <meta property="og:description" content="One finger, waves of red bullets, six power-ups, 36 aircraft to collect. Coming soon to the App Store.">
+<link rel="icon" type="image/png" sizes="64x64" href="./assets/appicon-64.png">
+<link rel="apple-touch-icon" href="./assets/appicon-180.png">
 <style>
   :root{
     --paper:#f6efe0; --paper2:#f2ead9; --card:#fffaf0; --hi:#fff3d6; --white:#fffdf7;
@@ -35,8 +37,8 @@
   /* ---------- header ---------- */
   header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:6px 0 14px;border-bottom:2.5px solid var(--ink)}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:19px}
-  .brand .mark{display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:2px 2px 0 rgba(43,38,32,.85);flex:0 0 38px}
-  .brand .mark img{width:46px;height:46px;display:block}
+  .brand .mark{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--card);border:2.5px solid var(--ink);border-radius:11px;overflow:hidden;box-shadow:2px 2px 0 rgba(43,38,32,.85);flex:0 0 40px}
+  .brand .mark img{width:100%;height:100%;display:block;object-fit:cover}
   nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;font-weight:700}
   nav a{color:var(--ink);text-decoration:none;opacity:.78}
   nav a:hover{opacity:1;color:var(--accent)}
@@ -136,7 +138,7 @@
 
   <header>
     <div class="brand" aria-label="WingDodge">
-      <span class="mark"><img src="./assets/plane-17.png" alt=""></span>
+      <span class="mark"><img src="./assets/appicon-192.png" alt=""></span>
       <span>WINGDODGE</span>
     </div>
     <nav>
